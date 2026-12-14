@@ -1,0 +1,122 @@
+/* Jan Chris A. Valenzuela - shared stylesheet for all 5 pages */
+/* ---------- Tokens ---------- */
+:root{
+  --paper:#F2F4EF; --paper-2:#E6EAE2; --ink:#16233B; --ink-soft:#4A576B;
+  --blue:#2A47F5; --sun:#FFC83D; --line:#C9D0C4; --white:#FFFFFF;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --max:68rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);font-size:1.125rem;line-height:1.65;color:var(--ink);
+  background:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed;
+  background-blend-mode:multiply;
+}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.82;z-index:-1}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin-bottom:1.2rem}
+h3{font-size:1.35rem;font-weight:700}
+p+p{margin-top:1rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+.prose{max-width:40rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:800px){.two-col{grid-template-columns:1fr}}
+ 
+/* ---------- Header ---------- */
+.site-header{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:10}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:4rem}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--paper);text-decoration:none}
+.nav ul{display:flex;gap:.4rem;list-style:none}
+.nav a{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--paper);text-decoration:none;padding:.45rem .9rem;border-radius:6px;display:block}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a[aria-current="page"]{background:var(--sun);color:var(--ink)}
+/* Phones: header wraps and the nav sits on its own row (no JavaScript menu) */
+@media(max-width:640px){
+  .site-header .wrap{flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem}
+  .nav ul{flex-wrap:wrap;gap:.2rem}
+}
+ 
+/* ---------- Hero ---------- */
+.hero{padding:5rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1fr 17rem;gap:3rem;align-items:center}
+.hero .tagline{font-size:1.35rem;color:var(--ink-soft);max-width:34rem;margin-top:1.4rem}
+.hero .actions{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.portrait{
+  aspect-ratio:4/5;background:var(--sun);border:3px solid var(--ink);border-radius:4px;
+  box-shadow:10px 10px 0 var(--ink);display:grid;place-items:center;
+  font:800 5rem var(--display);color:var(--ink);transform:rotate(2deg);overflow:hidden
+}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.portrait{max-width:14rem}}
+ 
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;font:700 1rem var(--display);padding:.75rem 1.4rem;border:2px solid var(--ink);border-radius:6px;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+ 
+/* ---------- Sections ---------- */
+section{padding:3.5rem 0}
+.band{background:var(--white);border-block:2px solid var(--ink)}
+ 
+/* ---------- Cards (Projects page) ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2rem;align-items:start}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:1rem;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.card img{display:block;width:100%;height:14rem;object-fit:cover;object-position:top left;border:2px solid var(--ink);border-radius:4px;margin-bottom:.8rem}
+.card p{color:var(--ink-soft);font-size:1rem;margin-top:.4rem}
+
+/* ---------- About: side box and list ---------- */
+.box{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:1.5rem;box-shadow:6px 6px 0 var(--ink)}
+.box h3{margin-top:1.2rem}
+.checklist{margin:.6rem 0 0 1.2rem}
+
+/* ---------- Table ---------- */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:2px solid var(--ink)}
+caption{text-align:left;font:600 .95rem var(--display);color:var(--ink-soft);padding-bottom:.5rem}
+th,td{text-align:left;padding:.8rem 1rem;border:1px solid var(--line)}
+th{background:var(--ink);color:var(--paper);font-family:var(--display)}
+tbody tr:nth-child(even){background:var(--paper-2)}
+tbody tr:hover{background:var(--sun)}
+
+/* ---------- Gallery ---------- */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.8rem}
+.gallery-grid figure{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:.7rem;transition:transform .12s}
+.gallery-grid figure:hover{transform:translate(-2px,-2px)}
+.gallery-grid img{display:block;width:100%;aspect-ratio:4/3;border:2px solid var(--ink);border-radius:4px}
+.gallery-grid img.cover{object-fit:cover;object-position:50% 30%}
+.gallery-grid img.shot{object-fit:contain;background:var(--paper-2)}
+figcaption{margin-top:.6rem;font-size:1rem;color:var(--ink-soft)}
+
+/* ---------- Form ---------- */
+#contact-form{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:1.5rem;box-shadow:6px 6px 0 var(--ink)}
+#contact-form label{display:block;font:700 .95rem var(--display);margin:1rem 0 .3rem}
+#contact-form input,#contact-form select,#contact-form textarea{width:100%;font:inherit;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:4px;background:var(--paper)}
+#contact-form input:hover,#contact-form select:hover,#contact-form textarea:hover{border-color:var(--blue)}
+#contact-form .btn{margin-top:1.4rem}
+
+/* ---------- Contact ---------- */
+.contact-cards{list-style:none;display:grid;gap:1.4rem;margin-top:1rem}
+.contact-card{display:flex;align-items:center;gap:1rem;height:100%;background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:1.2rem 1.4rem;box-shadow:6px 6px 0 var(--ink);color:var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+a.contact-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.contact-card .icon{flex:none;width:3rem;height:3rem;display:grid;place-items:center;background:var(--sun);border:2px solid var(--ink);border-radius:50%}
+.contact-card svg{width:1.4rem;height:1.4rem;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.contact-card .label{display:block;font:700 .85rem var(--display);color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.contact-card .value{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+ 
+/* ---------- Footer ---------- */
+.site-footer{background:var(--ink);color:var(--paper);padding:2rem 0;font-size:.95rem;margin-top:2rem}
+.site-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.site-footer a{color:var(--sun)}
+.page-title{padding:4rem 0 1rem}
+.page-title p{color:var(--ink-soft);font-size:1.25rem;max-width:36rem;margin-top:1rem}
+ 
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+ 

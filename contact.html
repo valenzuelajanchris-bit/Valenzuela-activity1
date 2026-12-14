@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Jan Chris A. Valenzuela</title>
+  <meta name="description" content="Contact details and message form for Jan Chris A. Valenzuela.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- One external stylesheet shared by all pages -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared header and navigation (same on every page) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Jan Chris A. Valenzuela</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Projects</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-title">
+      <h1>Contact</h1>
+    </div>
+    <section>
+      <div class="wrap two-col">
+        <!-- Contact form: opens the visitor's email app -->
+        <form id="contact-form" action="mailto:Janc86181@gmail.com" method="post" enctype="text/plain">
+          <h2>Send a message</h2>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="question">Question about a project</option>
+            <option value="collab">Working together</option>
+            <option value="hello">Just saying hi</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+
+          <button class="btn" type="submit">Send message</button>
+        </form>
+
+        <!-- Contact details -->
+        <aside>
+          <h2>Contact details</h2>
+          <ul class="contact-cards">
+            <li><a class="contact-card" href="mailto:Janc86181@gmail.com"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><span class="label">Email</span><span class="value">Janc86181@gmail.com</span></span></a></li>
+            <li><a class="contact-card" href="tel:+639815412116"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><span class="label">Phone</span><span class="value">0981 541 2116</span></span></a></li>
+            <li><div class="contact-card"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><span class="label">Address</span><span class="value">Tagbilaran City, Bohol, Philippines</span></span></div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer (same on every page) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Jan Chris A. Valenzuela</span>
+      <span>Built with HTML and CSS.</span>
+    </div>
+  </footer>
+</body>
+</html>
